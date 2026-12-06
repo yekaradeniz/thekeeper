@@ -1,9 +1,18 @@
 <p align="center"><img src="brand/thekeeper-logo.svg" alt="TheKeeper" width="480"></p>
 
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a>
+  <img src="https://img.shields.io/badge/node-18%2B-brightgreen" alt="Node 18 or newer">
+  <img src="https://img.shields.io/badge/platform-macOS%20%7C%20Linux-lightgrey" alt="Platform: macOS and Linux">
+  <img src="https://img.shields.io/badge/exchange-OKX%20Global-black" alt="Exchange: OKX Global">
+</p>
+
 <p align="center"><a href="https://www.youtube.com/watch?v=TuLtIcn6JDE"><img src="brand/avgkeeper-video.jpg" alt="Watch the AvgKeeper video on YouTube" width="720"></a></p>
 <p align="center"><a href="https://www.youtube.com/watch?v=TuLtIcn6JDE"><b>▶ Watch the AvgKeeper video</b></a></p>
 
 TheKeeper builds agent skills for OKX Global users. Each skill lives in its own folder, installs on its own, and shares no code or state with the others.
+
+> **Status: AvgKeeper buys nothing yet.** This build carries no AI Builder Code from OKX, so it refuses every plan. `holdings` and `doctor` work today. See [Status](#status).
 
 | Skill | What it does | License |
 |---|---|---|
@@ -77,11 +86,43 @@ You talk to your AI agent (Claude Code, for example):
 git clone https://github.com/yekaradeniz/thekeeper.git
 ```
 
-Then follow the Install section of [avgkeeper/README.md](avgkeeper/README.md). Run its commands from inside the `thekeeper` folder.
+Then install it in three steps, from inside the `thekeeper` folder:
+
+1. Install the official okx CLI and save an OKX Global API key with it. [avgkeeper/README.md](avgkeeper/README.md) gives the exact commands, and [the API key guide](avgkeeper/references/api-key-setup.md) walks through every question.
+2. Copy the skill to the folder Claude Code reads personal skills from:
+
+   ```bash
+   mkdir -p ~/.claude/skills
+   cp -R avgkeeper ~/.claude/skills/avgkeeper
+   ```
+
+3. Ask your agent: "show my holdings with AvgKeeper on profile <name>".
+
+[avgkeeper/README.md](avgkeeper/README.md) also covers updating, pausing and uninstalling.
+
+## How it is tested
+
+AvgKeeper places real orders, so the code that guards them is tested.
+
+- 703 tests, all passing. They run in 5 seconds, against a fake okx CLI, and place no real order.
+- One test follows the install steps of the AvgKeeper README from a clean home folder, command by command.
+- A mutation tool changes the code in 300 places to check that the tests notice each change.
+
+Run them yourself:
+
+```bash
+cd avgkeeper
+npm test
+npm run mutate
+```
 
 ## Status
 
 This build carries no AI Builder Code from OKX yet. Until an update carries one, AvgKeeper refuses every plan and buys nothing. `holdings` and `doctor` still work.
+
+## Author
+
+Built by [Yunus Emre Karadeniz](https://github.com/yekaradeniz). Found a bug or want another skill? [Open an issue](https://github.com/yekaradeniz/thekeeper/issues).
 
 ## License
 
